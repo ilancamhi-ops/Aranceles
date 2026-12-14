@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arancel RedSalud Vitacura</title>
+<meta name="claude:search" content="Buscador del arancel ambulatorio de exámenes y procedimientos de Clínica RedSalud Vitacura. Escribes un examen, un código o una patología y ves los valores Fonasa y particular ambulatorio. Tolera tildes, abreviaturas y errores de escritura. Lista de precios, tarifario o arancel con búsqueda difusa, estilo ficha técnica azul.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#008089">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1c);--ink:light-dark(#2c2c2c,#e9f1f2);--mut:light-dark(#5c5c5c,#9fb3b5);--zone:light-dark(#f1f5f8,#172628);--line:light-dark(#dedfe4,#26393b);--co:#008089;--co2:#026168;--acc:light-dark(#00727a,#65d7e2);--gr:#72a22e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "TASA Orbiter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"TASA Orbiter",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body style="background:var(--zone)">
+<style>
+header{background:var(--co);color:#fff;padding:26px 0 30px;border-radius:0 0 32px 32px}
+header h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;opacity:.9;font-size:15px}
+.sb{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#q{flex:1 1 320px;font:inherit;font-size:18px;font-weight:600;padding:12px 22px;border:0;border-radius:24px;background:#fff;color:#2c2c2c;min-height:52px}
+#q:focus,select:focus,button:focus-visible{outline:3px solid #c3e298;outline-offset:2px}
+select{font:inherit;font-size:16px;font-weight:600;padding:0 18px;border-radius:24px;border:0;min-height:52px;background:#fff;color:#2c2c2c;flex:0 1 280px}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Arancel ambulatorio · Clínica Vitacura</h1>
+  <p>Exámenes y procedimientos que puedes indicar desde la consulta. Busca por nombre, código o patología (ej. "lupus" muestra los exámenes que se piden). Acepta errores pequeños, abreviaturas y palabras sin tilde.</p>
+  <div class="sb">
+   <input id="q" type="search" placeholder="Ej: hemograma, eco abdominal, lupus, hipotiroidismo, 0404003" autocomplete="off" autofocus>
+   <select id="cat"><option value="">Todas las categorías</option></select>
+  </div>
+ </div>
+</header>
+
+<style>
+.bar{background:var(--zone);padding:14px 0 4px;font-size:14px;color:var(--mut)}
+.bar .wrap{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.bar b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:14px;border:1.6px solid var(--gr);background:var(--bg);color:var(--ink);border-radius:24px;padding:0 14px;min-height:36px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#c3e298;color:#2c2c2c}
+</style>
+<style>
+.aviso{background:var(--co2);color:#fff;border-radius:24px;margin:14px 0 0;padding:20px 22px}
+.aviso h2{font-size:18px;margin:0 0 10px;font-weight:800}
+.aviso ul{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.aviso li{margin-bottom:4px}
+.aviso a{color:#c3e298}
+</style>
+<div class="wrap" id="avisoW"><div class="aviso"><h2>Aviso importante</h2><ul>
+  <li>Esta es una herramienta personal de consulta. No es un sitio oficial de RedSalud ni está respaldada por la empresa.</li>
+  <li>Los valores son referenciales y se tomaron del buscador público de aranceles de redsalud.cl el <span class="fecha2"></span>. Los precios pueden cambiar sin aviso. Confirma siempre el valor en <a href="https://www.redsalud.cl/informacion-pacientes/arancel">redsalud.cl/arancel</a> o en el Call Center RedSalud (600 718 6000).</li>
+  <li>El copago real depende de la previsión del paciente (Fonasa o Isapre) y de su plan. El total estimado es una suma simple de valores de arancel, no un presupuesto.</li>
+  <li>Los valores no incluyen insumos, medicamentos ni pabellón. Fuera del horario hábil (lunes a viernes 08:00–20:00, sábado 08:00–13:00) hay un recargo del 50%.</li>
+  <li>Solo incluye exámenes, procedimientos diagnósticos, vacunas y paquetes preventivos con valor ambulatorio. Se excluyen cirugías, consultas, terapias, insumos y pabellón.</li>
+  <li>La búsqueda por patología usa una lista orientativa de exámenes frecuentes. No es una guía clínica y no reemplaza el criterio del médico tratante.</li>
+ </ul></div></div>
+<div class="bar"><div class="wrap">
+ <span id="stat">Cargando arancel…</span>
+ <span class="chips" id="cols"></span>
+</div></div>
+
+<style>
+main{padding:18px 16px 40px}
+.r{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg);margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px}
+.r h2{font-size:17px;margin:0;line-height:1.3;font-weight:600}
+main{background:var(--zone)}
+.meta{font-size:13px;color:var(--mut);display:flex;gap:4px 14px;flex-wrap:wrap}
+.meta code{font:500 13px Inter,sans-serif;color:var(--ink)}
+.pr{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.p{background:var(--zone);border-radius:12px;padding:8px 12px}
+.p span{display:block;font-size:12px;color:var(--mut)}
+.p .num{font-size:19px;font-weight:800;color:var(--acc)}
+.p.na .num{color:var(--mut);font-size:15px}
+.cp{font:inherit;font-size:13px;font-weight:600;border:1.6px solid var(--co);background:none;color:var(--acc);border-radius:24px;min-height:36px;padding:0 14px;cursor:pointer;align-self:start}
+.via{background:#c3e298;color:#2c2c2c;font-weight:600;border-radius:12px;padding:0 8px}
+mark{background:light-dark(#ffe58a,#5a4a00);color:inherit;border-radius:2px}
+#more{display:block;margin:16px auto;font:inherit;font-weight:600;background:var(--co);color:#fff;border:0;border-radius:24px;min-height:46px;padding:0 26px;cursor:pointer}
+#more[hidden]{display:none}
+#cart{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:3px solid var(--co);box-shadow:0 -6px 20px rgb(0 0 0/.08);border-radius:24px 24px 0 0}
+#cart[hidden]{display:none}
+#cart .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px}
+#cart .tot{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;flex:1 1 300px}
+#cart .tot b{font-size:20px;font-weight:800;color:var(--acc)}
+#cart .tot span{font-size:13px;color:var(--mut)}
+#cart .bt{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font:inherit;font-size:14px;font-weight:600;border:1.6px solid var(--co);background:none;color:var(--acc);border-radius:24px;min-height:40px;padding:0 14px;cursor:pointer}
+.pill.fill{background:var(--co);color:#fff}
+#clist{max-height:40vh;overflow:auto;padding:0 16px 12px}
+#clist[hidden]{display:none}
+#clist table{width:100%;border-collapse:collapse;font-size:14px}
+#clist td{padding:6px 4px;border-top:1px solid var(--line)}
+#clist td.n{text-align:right;white-space:nowrap}
+#clist button{font:inherit;border:0;background:none;color:var(--mut);cursor:pointer;min-width:36px;min-height:36px;font-size:18px}
+.acts{display:flex;flex-direction:column;gap:6px;align-self:start}
+.add{font:inherit;font-size:13px;font-weight:600;border:1.6px solid var(--gr);background:none;color:var(--ink);border-radius:24px;min-height:36px;padding:0 14px;cursor:pointer}
+.add[aria-pressed=true]{background:#c3e298;border-color:#c3e298}
+.r.sel{border-color:var(--gr);box-shadow:0 0 0 1px var(--gr)}
+#addall{margin-left:6px}
+
+.empty{padding:30px 0;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);padding-top:14px;margin-top:24px}
+#prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:8px 0}
+#prog i{display:block;height:100%;width:0;background:var(--co)}
+</style>
+<main class="wrap">
+ <div id="load"><div id="prog"><i></i></div><p class="empty" id="ltxt">Cargando datos…</p></div>
+ <div id="res"></div>
+ <button id="more" hidden>Mostrar más resultados</button>
+ <p class="note">Datos del arancel de Clínica RedSalud Vitacura, extraídos el <span id="fecha"></span>.</p>
+</main>
+<div id="cart" hidden><div class="top"><div class="tot"><span id="ccount"></span><span>Fonasa <b id="cfa"></b></span><span>Particular <b id="cpa"></b></span><span id="cnote"></span></div><div class="bt"><button class="pill" id="cview" aria-expanded="false">Ver lista</button><button class="pill" id="ccopy">Copiar</button><button class="pill" id="cclear">Vaciar</button></div></div><div id="clist" hidden></div></div>
+
+<script>
+{
+const COLS=[["fa","Fonasa"],["pa","Particular"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n==null?"—":"$"+n.toLocaleString("es-CL");
+let show=new Set(["fa","pa"]);
+try{const s=JSON.parse(localStorage.getItem("arcols3"));if(Array.isArray(s)&&s.length)show=new Set(s)}catch(e){}
+
+// --- normalización ---
+const deacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm=s=>deacc(s.toLowerCase()).replace(/ñ/g,"n").replace(/[^a-z0-9]+/g," ").trim();
+// forma fonética: une letras que suenan igual en español
+const phon=w=>w.replace(/h/g,"").replace(/qu/g,"k").replace(/c([ei])/g,"s$1").replace(/c/g,"k").replace(/z/g,"s").replace(/v/g,"b").replace(/ll/g,"y").replace(/y([^aeiou]|$)/g,"i$1").replace(/x/g,"ks").replace(/g([ei])/g,"j$1").replace(/(.)\1+/g,"$1");
+// sinónimos y abreviaturas comunes del arancel
+const SYN={
+ eco:["ecografia","ecotomografia","eco"],ecografia:["ecotomografia","eco","ecografia"],ecotomografia:["ecografia","eco","ecotomografia"],ultrasonido:["ecografia","ecotomografia"],us:["ecografia","ecotomografia"],
+ rx:["radiografia","rx"],radiografia:["rx","radiografia"],placa:["radiografia","rx"],
+ tac:["tomografia","tac","scanner"],tc:["tomografia","tac"],scanner:["tomografia","tac","scanner"],escaner:["tomografia","tac","scanner"],tomografia:["tomografia","tac"],
+ rm:["resonancia","rm","rnm"],rnm:["resonancia","rm","rnm"],resonancia:["resonancia","rm","rnm"],
+ ecg:["electrocardiograma","ecg"],electrocardiograma:["ecg","electrocardiograma"],electro:["ecg","electro"],ekg:["electrocardiograma","ecg"],eeg:["electroencefalograma","eeg"],emg:["electromiografia","emg"],
+ eda:["endoscopia","eda"],endoscopia:["endoscopia","eda","gastroscopia"],colono:["colonoscopia"],
+ pcr:["pcr","proteina c reactiva"],hgma:["hemograma"],hmg:["hemograma"],tsh:["tsh","tirotropina"],t4l:["t4","tiroxina"],
+ orina:["orina"],"oc":["orina"],uro:["urocultivo"],hba1c:["hemoglobina glicosilada","hba1c"],
+ mamo:["mamografia"],mamografia:["mamografia","mamo"],densito:["densitometria"],
+ abd:["abdominal","abdomen"],abdomen:["abdominal","abdomen","abdom"],abdominal:["abdominal","abdomen","abdom"],
+ torax:["torax","tx"],tx:["torax"],cerebro:["cerebro","cerebral","craneo"],cerebral:["cerebro","cerebral","craneo"],
+ consulta:["consulta","cons"],kine:["kinesiologia","kinesiologica","kinesica"],kinesiologia:["kinesiologia","kinesiologica","kinesica","kine"],
+ holter:["holter"],mapa:["presion arterial","mapa","monitoreo"],gases:["gases","gasometria"],
+ doppler:["doppler","dupplex","duplex"],duplex:["duplex","doppler"],angio:["angiografia","angio"],
+ sangre:["sangre","sanguineo"],glicemia:["glicemia","glucosa"],glucemia:["glucosa","glicemia"],hemoglucotest:["hemoglucotest","glucosa"],hgt:["hemoglucotest"],glucosa:["glucosa","glicemia"],
+ perfil:["perfil"],lipidico:["lipidico","lipidos"],colesterol:["colesterol"]
+};
+
+// --- distancia de edición (Damerau, con tope) ---
+function dist(a,b,max){
+ const la=a.length,lb=b.length;if(Math.abs(la-lb)>max)return max+1;
+ let p2=null,p=Array.from({length:lb+1},(_,i)=>i);
+ for(let i=1;i<=la;i++){const c=[i];let mn=i;
+  for(let j=1;j<=lb;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+   if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);
+   c[j]=v;if(v<mn)mn=v}
+  if(mn>max)return max+1;p2=p;p=c}
+ return p[lb];
+}
+
+const SYNP=new Map(Object.entries(SYN).map(([k,v])=>[phon(k),v]));
+const STOP=new Set(["de","del","la","el","los","las","y","con","por","en","a","al","para","un","una","o","e"]);
+const syn=t=>SYN[t]||SYNP.get(phon(t))||[];
+let D=[],CATS=[],TG=[],cache=new Map();
+const IX={name:{VOC:[],VPH:[],INV:[]},tag:{VOC:[],VPH:[],INV:[]}};
+function addTok(ix,map,t,id){let k=map.get(t);if(k==null){k=ix.VOC.length;map.set(t,k);ix.VOC.push(t);ix.VPH.push(phon(t));ix.INV.push([])}const l=ix.INV[k];if(l[l.length-1]!==id)l.push(id)}
+
+function load(d){
+ CATS=d.cats;$("#fecha").textContent=d.fecha;document.querySelectorAll(".fecha2").forEach(e=>e.textContent=d.fecha);
+ const vn=new Map(),vt=new Map();
+ D=d.rows.map((r,i)=>{
+  norm(r[0]).split(" ").filter(Boolean).forEach(t=>addTok(IX.name,vn,t,i));
+  return {n:r[0],c:r[1],f:r[2],ci:r[3],p:r[4],nt:norm(r[0]),code:(String(r[2])+" "+String(r[3])).replace(/[^0-9 ]/g,"")};
+ });
+ TG=(d.tags||[]).map(([ph,items],e)=>{const al=ph.split("|").map(norm);al.forEach(a=>a.split(" ").forEach(t=>addTok(IX.tag,vt,t,e)));return {raw:ph.split("|"),al,items}});
+ const sel=$("#cat");
+ const cnt=new Map();D.forEach(x=>cnt.set(x.c,(cnt.get(x.c)||0)+1));
+ sel.innerHTML+=CATS.map((c,i)=>cnt.get(i)?`<option value="${i}">${esc(c)} (${cnt.get(i)})</option>`:"").join("");
+ D.forEach((x,i)=>KMAP.set(key(i),i));
+ $("#load").hidden=true;run();cart();
+}
+
+// puntaje de un término del usuario contra un vocabulario (nombres o etiquetas)
+function termHits(t,ixn){
+ const key=ixn+"|"+t;if(cache.has(key))return cache.get(key);
+ const {VOC,VPH}=IX[ixn];
+ const hits=new Map();
+ const variants=new Set([t,...syn(t).filter(s=>!s.includes(" "))]);
+ const add=(k,s)=>{if((hits.get(k)||0)<s)hits.set(k,s)};
+ for(const v of variants){
+  const vp=phon(v),ln=v.length,max=ln<4?0:ln<7?1:2;
+  for(let k=0;k<VOC.length;k++){
+   const w=VOC[k];
+   if(w===v){add(k,10);continue}
+   if(ln>=3&&w.startsWith(v)){add(k,8);continue}
+   if(w.length>=5&&w.length>=ln-3&&v.startsWith(w)){add(k,6);continue}
+   if(ln>=4&&w.includes(v)){add(k,5);continue}
+   const wp=VPH[k];
+   if(vp.length>=3&&(wp===vp||wp.startsWith(vp))){add(k,7);continue}
+   if(max){const d1=Math.min(dist(v,w,max),dist(v,w.slice(0,ln+1),max),dist(v,w.slice(0,ln),max));
+    if(d1<=max){add(k,5-d1*1.5);continue}
+    const d2=dist(vp,wp.slice(0,vp.length),max);if(d2<=max)add(k,4.5-d2*1.5)}
+  }
+ }
+ const m=new Map();// id -> score
+ for(const [k,s] of hits)for(const id of IX[ixn].INV[k])if((m.get(id)||0)<s)m.set(id,s);
+ cache.set(key,m);return m;
+}
+
+let VIA=new Map();// item -> patología por la que apareció
+function search(q,cat){
+ VIA=new Map();
+ const nq=norm(q);
+ let base=D.map((x,i)=>i);
+ if(cat!=="")base=base.filter(i=>D[i].c==+cat);
+ if(!nq)return cat===""?[]:base.map(i=>[i,0]);
+ const digits=q.replace(/[^0-9]/g,"");
+ if(digits.length>=4&&digits.length>=nq.replace(/ /g,"").length-1)
+  return base.filter(i=>D[i].code.split(" ").some(c=>c&&c.includes(digits))).map(i=>[i,10]);
+ let terms=nq.split(" ").filter(t=>!STOP.has(t));if(!terms.length)terms=nq.split(" ");
+ const need=terms.length,inBase=cat===""?null:new Set(base);
+ const sum=(ixn)=>{const all=new Map();terms.forEach(t=>{for(const [i,s] of termHits(t,ixn)){const a=all.get(i)||[0,0];a[0]++;a[1]+=s;all.set(i,a)}});return all};
+ // 1) por nombre
+ const sc=new Map();
+ const byName=sum("name");
+ for(const [i,[n,s]] of byName){if(inBase&&!inBase.has(i))continue;if(n===need){const nt=D[i].nt;let v=s;if(nt.includes(nq))v+=6;if(nt.startsWith(terms[0]))v+=2;v-=nt.length/80;sc.set(i,v)}}
+ // 2) por patología (etiqueta oculta)
+ const byTag=sum("tag");
+ const ents=[];for(const [e,[n,s]] of byTag)if(n===need){let v=s;if(TG[e].al.includes(nq))v+=8;else if(TG[e].al.some(a=>a.startsWith(nq)))v+=3;ents.push([e,v])}
+ const alen=e=>Math.min(...TG[e].al.map(a=>Math.abs(a.length-nq.length)));
+ ents.sort((a,b)=>(b[1]-a[1])||(alen(a[0])-alen(b[0])));
+ const exact=ents.filter(([e])=>TG[e].al.includes(nq));
+ const strong=ents.filter(([e,v])=>v>=need*5.5);
+ const bestName=Math.max(0,...[...byName].filter(([i,[n]])=>n===need).map(([i,[n,s]])=>s));
+ const use=exact.length?exact:strong.length?strong:(bestName<need*6&&ents.length&&ents[0][1]>=bestName?ents.slice(0,1):[]);
+ for(const [e,v] of use.slice(0,4)){
+  const ai=TG[e].al.findIndex(a=>terms.every(t=>a.includes(t.slice(0,4))));const lab=TG[e].raw[ai<0?0:ai];
+  TG[e].items.forEach((i,pos)=>{if(inBase&&!inBase.has(i))return;const t=v*0.9-pos*0.03;
+   if(!VIA.has(i))VIA.set(i,lab);if((sc.get(i)??-1e9)<t){sc.set(i,t)}});
+ }
+ // nombre que coincide gana sobre etiqueta
+ for(const [i] of VIA)if(byName.get(i)&&byName.get(i)[0]===need)VIA.delete(i);
+ let out=[...sc];
+ if(!out.length&&need>1)for(const [i,[n,s]] of byName)if(n===need-1&&(!inBase||inBase.has(i)))out.push([i,s-5]);
+ out.sort((a,b)=>b[1]-a[1]);
+ return out;
+}
+
+function hl(name,q){
+ const terms=norm(q).split(" ").filter(t=>t.length>=2);if(!terms.length)return esc(name);
+ const n=deacc(name.toLowerCase());let marks=[];
+ for(const t of terms){let i=n.indexOf(t);if(i>=0)marks.push([i,i+t.length])}
+ marks.sort((a,b)=>a[0]-b[0]);let o="",p=0;
+ for(const [a,b] of marks){if(a<p)continue;o+=esc(name.slice(p,a))+"<mark>"+esc(name.slice(a,b))+"</mark>";p=b}
+ return o+esc(name.slice(p));
+}
+
+let R=[],shown=0;const PAGE=60;
+function card(i,q){
+ const x=D[i];
+ const ps=COLS.filter(([k])=>show.has(k)&&x.p[k]!=null).map(([k,l])=>`<div class="p"><span>${l}</span><b class="num">${fmt(x.p[k])}</b></div>`).join("")||`<div class="p na"><span>Sin valor en las columnas elegidas</span></div>`;
+ const fc=x.f&&x.f!=="(en blanco)"?`<span>Fonasa <code>${esc(x.f)}</code></span>`:"";
+ return `<article class="r${SEL.has(key(i))?" sel":""}"><div><h2>${hl(x.n,q)}</h2><div class="meta">${VIA.has(i)?`<span class="via">Se pide en: ${esc(VIA.get(i))}</span>`:""}<span>${esc(CATS[x.c])}</span>${fc}<span>Interno <code>${esc(x.ci)}</code></span></div></div><div class="acts"><button class="add" data-i="${i}" aria-pressed="${SEL.has(key(i))}">${SEL.has(key(i))?"Agregado ✓":"Agregar"}</button><button class="cp" data-i="${i}">Copiar</button></div><div class="pr">${ps}</div></article>`;
+}
+function render(add){
+ const q=$("#q").value;
+ { const w=$("#avisoW"),act=q.trim()||$("#cat").value!=="";if(act){if(w.previousElementSibling!==$("main"))$("main").after(w);w.style.marginBottom="24px"}else if(w.nextElementSibling!==$(".bar")){$(".bar").before(w);w.style.marginBottom=""} }
+ if(!add){shown=0;$("#res").innerHTML=""}
+ const next=R.slice(shown,shown+PAGE);shown+=next.length;
+ $("#res").insertAdjacentHTML("beforeend",next.map(([i])=>card(i,q)).join(""));
+ if(!R.length&&!q.trim()&&$("#cat").value==="")$("#res").innerHTML=`<p class="empty">Escribe un examen, un código o una patología, o elige una categoría.</p>`;
+ else if(!R.length)$("#res").innerHTML=`<p class="empty">No encontré resultados. Prueba con menos palabras o con la raíz de la palabra (ej. "ecotom", "radiog").</p>`;
+ $("#more").hidden=shown>=R.length;$("#more").textContent=`Mostrar más resultados (quedan ${(R.length-shown).toLocaleString("es-CL")})`;
+ const vs=[...new Set(VIA.values())];if(!q.trim()&&$("#cat").value===""){$("#stat").innerHTML=`${D.length.toLocaleString("es-CL")} prestaciones disponibles`;return}$("#stat").innerHTML=`<b>${R.length.toLocaleString("es-CL")}</b> resultados de ${D.length.toLocaleString("es-CL")} prestaciones`+(vs.length?` · incluye exámenes que se piden en <b>${vs.map(esc).join(", ")}</b> <button class="pill fill" id="addall">Agregar los ${VIA.size} exámenes</button>`:"");
+}
+const key=i=>D[i].ci+"|"+D[i].n;
+let SEL=new Set(),KMAP=new Map();
+try{const v=JSON.parse(localStorage.getItem("arsel1"));if(Array.isArray(v))SEL=new Set(v)}catch(e){}
+function saveSel(){try{localStorage.setItem("arsel1",JSON.stringify([...SEL]))}catch(e){}}
+function selItems(){return [...SEL].map(k=>KMAP.get(k)).filter(i=>i!=null)}
+function cart(){
+ const it=selItems();$("#cart").hidden=!it.length;if(!it.length){$("#clist").hidden=true;$("#cview").setAttribute("aria-expanded","false");$("#cview").textContent="Ver lista"}
+ let fa=0,pa=0,nfa=0,npa=0;it.forEach(i=>{const p=D[i].p;if(p.fa!=null)fa+=p.fa;else nfa++;if(p.pa!=null)pa+=p.pa;else npa++});
+ $("#ccount").textContent=`${it.length} ${it.length===1?"examen":"exámenes"} · total estimado`;
+ $("#cfa").textContent=fmt(fa);$("#cpa").textContent=fmt(pa);
+ const no=[];if(nfa)no.push(`${nfa} sin valor Fonasa (no suman)`);if(npa)no.push(`${npa} sin valor particular (no suman)`);$("#cnote").textContent=no.join(" · ");
+ $("#clist").innerHTML=`<table><tr><td><b>Examen</b></td><td class="n"><b>Fonasa</b></td><td class="n"><b>Particular</b></td><td></td></tr>${it.map(i=>`<tr><td>${esc(D[i].n)}</td><td class="n">${fmt(D[i].p.fa)}</td><td class="n">${fmt(D[i].p.pa)}</td><td><button data-k="${esc(key(i))}" aria-label="Quitar">×</button></td></tr>`).join("")}</table>`;
+ $("#cclear").textContent="Vaciar";clr=0;
+}
+function toggle(i,on){const k=key(i);if(on??!SEL.has(k))SEL.add(k);else SEL.delete(k);saveSel();
+ document.querySelectorAll(`.add[data-i="${i}"]`).forEach(b=>{const v=SEL.has(k);b.setAttribute("aria-pressed",v);b.textContent=v?"Agregado ✓":"Agregar";b.closest(".r").classList.toggle("sel",v)});cart()}
+let clr=0;
+let tm;
+function run(){clearTimeout(tm);tm=setTimeout(()=>{R=search($("#q").value,$("#cat").value);render(false)},120)}
+
+$("#cols").innerHTML=COLS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${show.has(k)}">${l}</button>`).join("");
+$("#cols").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+ if(show.has(k)){if(show.size>1)show.delete(k)}else show.add(k);
+ b.setAttribute("aria-pressed",show.has(k));document.querySelectorAll("#cols button").forEach(x=>x.setAttribute("aria-pressed",show.has(x.dataset.k)));
+ try{localStorage.setItem("arcols3",JSON.stringify([...show]))}catch(e){}render(false)});
+$("#q").addEventListener("input",run);$("#cat").addEventListener("change",run);
+$("#more").addEventListener("click",()=>render(true));
+$("#res").addEventListener("click",e=>{const b=e.target.closest(".add");if(b)toggle(+b.dataset.i)});
+$("#stat").addEventListener("click",e=>{if(e.target.id==="addall"){[...VIA.keys()].forEach(i=>SEL.add(key(i)));saveSel();render(false);cart()}});
+$("#cview").addEventListener("click",()=>{const h=!$("#clist").hidden;$("#clist").hidden=h;$("#cview").setAttribute("aria-expanded",!h);$("#cview").textContent=h?"Ver lista":"Ocultar lista"});
+$("#clist").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;SEL.delete(b.dataset.k);saveSel();render(false);cart()});
+$("#cclear").addEventListener("click",()=>{if(!clr){clr=1;$("#cclear").textContent="¿Vaciar todo? Toca otra vez";setTimeout(()=>{if(clr){clr=0;$("#cclear").textContent="Vaciar"}},3000);return}SEL.clear();saveSel();render(false);cart()});
+$("#ccopy").addEventListener("click",async()=>{const it=selItems();let fa=0,pa=0;it.forEach(i=>{fa+=D[i].p.fa||0;pa+=D[i].p.pa||0});
+ const t=it.map(i=>`- ${D[i].n} (${D[i].ci}): Fonasa ${fmt(D[i].p.fa)} · Particular ${fmt(D[i].p.pa)}`).join("\n")+`\n\nTotal estimado: Fonasa ${fmt(fa)} · Particular ${fmt(pa)}\nValores referenciales, arancel ambulatorio Clínica Vitacura.`;
+ const b=$("#ccopy");try{await navigator.clipboard.writeText(t);b.textContent="Copiado"}catch(err){b.textContent="No se pudo"}setTimeout(()=>b.textContent="Copiar",1500)});
+
+$("#res").addEventListener("click",async e=>{const b=e.target.closest(".cp");if(!b)return;const x=D[+b.dataset.i];
+ const t=x.n+" ("+x.ci+")\n"+COLS.filter(([k])=>x.p[k]!=null).map(([k,l])=>l+": "+fmt(x.p[k])).join("\n");
+ try{await navigator.clipboard.writeText(t);b.textContent="Copiado"}catch(err){b.textContent="No se pudo"}setTimeout(()=>b.textContent="Copiar",1500)});
+
+(async()=>{
+ try{
+  const r=await fetch("data.json");const rd=r.body.getReader();let got=0,ch=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("#ltxt").textContent=`Cargando datos… ${(got/1e6).toFixed(1)} MB`;$("#prog i").style.width=Math.min(95,got/30000)+"%"}
+  const txt=new TextDecoder().decode(await new Blob(ch).arrayBuffer());
+  load(JSON.parse(txt));
+ }catch(e){$("#ltxt").textContent="No se pudieron cargar los datos. Recarga la página."}
+})();
+}
+</script>
+<script>try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.host))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}</script>
+</body>
+</html>
